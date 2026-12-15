@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e8"><title>Admin — Manis Mini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script defer src="js/store.js"></script><script defer src="js/admin.js"></script>
+</head>
+<body class="admin-body">
+  <header class="admin-topbar"><a class="brand" href="index.html"><span class="brand-mark">m</span><span>manis<span class="brand-dot">.</span>mini</span></a><a class="text-link" href="index.html">← Lihat Website</a></header>
+  <main class="admin-shell">
+    <section class="login-card" id="loginPanel">
+      <div class="login-icon">m.</div><span class="section-kicker">RUANG PENGELOLA</span><h1>Selamat datang<br><em>kembali.</em></h1><p>Masuk untuk mengelola menu dan kabar Manis Mini.</p>
+      <form id="loginForm"><label for="username">Username</label><input id="username" name="username" autocomplete="username" value="admin" required><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required><button class="button button-full" type="submit">Masuk Dashboard <span>→</span></button><p class="login-hint">Demo login: <b>admin</b> / <b>manismini123</b></p><p class="form-error" id="loginError" role="alert"></p></form>
+      <div class="security-note">⚠️ Login ini hanya untuk demonstrasi. Data dan autentikasi tersimpan di browser, bukan sistem keamanan produksi.</div>
+    </section>
+    <section class="dashboard hidden" id="dashboardPanel">
+      <div class="dashboard-heading"><div><span class="section-kicker">PANEL ADMIN</span><h1>Halo, Admin <em>Manis.</em></h1><p>Kelola produk dan kabar terbaru tokomu.</p></div><button class="button button-outline" id="logoutButton">Keluar ↗</button></div>
+      <div class="dashboard-stats"><article><span>Total Produk</span><strong id="productCount">0</strong></article><article><span>Artikel / Kabar</span><strong id="postCount">0</strong></article><article><span>Status Website</span><strong>Aktif</strong></article></div>
+      <div class="admin-tabs" role="tablist"><button class="tab-button active" data-tab="products" role="tab" aria-selected="true">Kelola Produk</button><button class="tab-button" data-tab="posts" role="tab" aria-selected="false">Kelola Kabar</button></div>
+      <section class="admin-content" id="productsTab">
+        <div class="content-title"><div><h2>Daftar Produk</h2><p>Tambah, ubah, atau hapus menu brownies.</p></div><button class="button" id="addProductButton">+ Tambah Produk</button></div>
+        <div class="admin-list" id="adminProductList"></div>
+      </section>
+      <section class="admin-content hidden" id="postsTab">
+        <div class="content-title"><div><h2>Kabar Manis</h2><p>Kelola artikel dan informasi terbaru.</p></div><button class="button" id="addPostButton">+ Tambah Kabar</button></div>
+        <div class="admin-list" id="adminPostList"></div>
+      </section>
+      <p class="storage-note">Perubahan disimpan di localStorage browser ini. Pengunjung di perangkat lain tidak otomatis melihat perubahan.</p>
+    </section>
+  </main>
+
+  <dialog class="edit-dialog" id="editDialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-heading"><div><span class="section-kicker" id="dialogKicker">FORM PRODUK</span><h2 id="dialogTitle">Tambah Produk</h2></div><button class="dialog-close" type="button" id="closeDialog" aria-label="Tutup">×</button></div>
+      <div id="productFields">
+        <label for="itemName">Nama produk</label><input id="itemName" name="name" maxlength="60">
+        <label for="itemDescription">Deskripsi singkat</label><textarea id="itemDescription" name="description" rows="3" maxlength="180"></textarea>
+        <div class="form-row"><div><label for="itemPrice">Harga (rupiah)</label><input id="itemPrice" name="price" type="number" min="1000" step="500"></div><div><label for="itemTag">Label</label><input id="itemTag" name="tag" maxlength="24" placeholder="Best seller"></div></div>
+        <label for="itemEmoji">Ikon / emoji produk</label><input id="itemEmoji" name="emoji" maxlength="8" placeholder="🍫">
+      </div>
+      <div id="postFields" class="hidden">
+        <label for="postTitle">Judul kabar</label><input id="postTitle" name="title" maxlength="80">
+        <label for="postCategory">Kategori</label><input id="postCategory" name="category" maxlength="24" placeholder="Dari dapur">
+        <label for="postDate">Tanggal</label><input id="postDate" name="date" type="date">
+        <label for="postExcerpt">Isi singkat</label><textarea id="postExcerpt" name="excerpt" rows="4" maxlength="240"></textarea>
+      </div>
+      <p class="form-error" id="editError" role="alert"></p><div class="dialog-actions"><button class="button button-outline" type="button" id="cancelDialog">Batal</button><button class="button" type="submit">Simpan Perubahan ✓</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
